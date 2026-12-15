@@ -1,0 +1,26 @@
+[
+  {
+    "input": "I forgot my password, how do I reset it?",
+    "expected_output": "Use \"Forgot password\" on the sign-in page and follow the emailed link within 30 minutes."
+  },
+  {
+    "input": "How can I export my notes?",
+    "expected_output": "Go to Settings > Account > Export to get a ZIP of Markdown files by email."
+  },
+  {
+    "input": "How much does the Pro plan cost?",
+    "expected_output": "Pro is $6 per month; the free plan covers up to 3 notebooks."
+  },
+  {
+    "input": "Can I use the app offline?",
+    "expected_output": "Yes, on the Pro plan: turn on offline access in Settings > Sync."
+  },
+  {
+    "input": "How do I share a note with my team?",
+    "expected_output": "Open the note, choose Share, and invite people by email or create a public link."
+  },
+  {
+    "input": "I deleted a note by mistake. Can I get it back?",
+    "expected_output": "Yes, deleted notes stay in Trash for 30 days and can be restored from there."
+  }
+]

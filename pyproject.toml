@@ -1,0 +1,11 @@
+[project]
+name = "test-ci-linking"
+version = "0.1.0"
+description = "A mock support agent for demoing deepeval's CI/CD integration."
+requires-python = ">=3.10,<4.0"
+dependencies = [
+  "deepeval @ git+https://github.com/A-Vamshi/deepeval.git@feat/ci-unit-test-runs-2",
+]
+
+[tool.poetry]
+package-mode = false
