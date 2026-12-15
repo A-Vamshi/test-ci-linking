@@ -12,7 +12,6 @@ regressions easy to show.
 | `agent.py` | The agent: `answer(question)` returns a reply |
 | `goldens.json` | Six questions with expected answers |
 | `test_agent.py` | Unit tests for `deepeval test run`, scored with Answer Relevancy |
-| `confident_eval.py` | The entrypoint Confident's eval gate calls, `run(input)` |
 | `push_dataset.py` | Pushes `goldens.json` to Confident AI as the eval gate's dataset |
 
 deepeval is pinned to the `feat/ci-unit-test-runs-2` branch until `deepeval link-ci`
@@ -44,12 +43,25 @@ Unit tests tab in Confident AI.
 
 ```bash
 poetry run python push_dataset.py
-poetry run deepeval link-ci --dataset my-dataset --metric-collection my-metrics
+poetry run deepeval link-ci --dataset my-dataset --metric-collection my-metrics \
+  --branch deepeval/link-ci-eval-gate
 ```
 
 Create the `my-metrics` evaluator collection in Confident AI first, for example
-with Answer Relevancy. Merge the pull request `link-ci` opens: that push to `main` scores the
-first baseline. Later pull requests into `main` are compared with it.
+with Answer Relevancy. The pull request `link-ci` opens adds
+`.github/workflows/confident-eval-gate.yml` and `confident_eval.py`, whose `run(input)`
+the eval gate calls for every golden. Make it call the agent:
+
+```python
+from agent import answer
+
+
+def run(input):
+    return answer(input)
+```
+
+Then merge the pull request: that push to `main` scores the first baseline. Later
+pull requests into `main` are compared with it.
 
 **Show a regression**
 
