@@ -26,7 +26,7 @@ jobs:
           poetry install
           echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
       - name: Confident PR Eval Gate
-        uses: confident-ai/confident-actions/actions/eval-gate@v1
+        uses: A-Vamshi/confident-actions/actions/eval-gate@feat/ci-unit-test-runs
         with:
           base_url: "https://swiftly-portable-sediment.ngrok-free.dev"
           dataset_alias: "my-dataset"
