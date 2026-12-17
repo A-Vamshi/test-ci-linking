@@ -656,7 +656,7 @@ red-team-harnesses = ["claude-agent-sdk", "cursor-sdk", "openai-codex"]
 type = "git"
 url = "https://github.com/A-Vamshi/deepeval.git"
 reference = "feat/ci-unit-test-runs-2"
-resolved_reference = "57e6e8ae4e13ead240d8c0940d39859bf028e0d2"
+resolved_reference = "80dfb28be10e171716f1ea0957d8e27b3b2f5d87"
 
 [[package]]
 name = "distro"
