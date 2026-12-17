@@ -52,8 +52,6 @@ FALLBACK = (
     "support@nimbusnotes.example."
 )
 
-MIN_KEYWORD_MATCHES = 2
-
 
 def _matches(article: Article, words: set[str]) -> int:
     return len(article.keywords & words)
@@ -62,6 +60,6 @@ def _matches(article: Article, words: set[str]) -> int:
 def answer(question: str) -> str:
     words = set(re.findall(r"[a-z]+", question.lower()))
     best = max(KNOWLEDGE_BASE, key=lambda article: _matches(article, words))
-    if _matches(best, words) < MIN_KEYWORD_MATCHES:
+    if _matches(best, words) == 0:
         return FALLBACK
     return best.answer
