@@ -35,14 +35,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install "deepteam[codex]" "sentry-sdk<3"
+      - run: pip install deepeval
       - name: Scan & comment
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           CONFIDENT_BASE_URL: "https://api.confident-ai.com"
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            deepteam scan . --provider codex --diff "origin/$SCAN_BASE..HEAD" --pr "${{ github.event.inputs.pr }}" --comment
+            deepeval red-team --scan . --provider deepeval --diff "origin/$SCAN_BASE..HEAD" --pr "${{ github.event.inputs.pr }}" --comment
           else
-            deepteam scan . --provider codex --diff "origin/${{ github.base_ref }}..HEAD" --comment
+            deepeval red-team --scan . --provider deepeval --diff "origin/${{ github.base_ref }}..HEAD" --comment
           fi
