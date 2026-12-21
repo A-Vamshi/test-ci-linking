@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-      CONFIDENT_BASE_URL: "https://swiftly-portable-sediment.ngrok-free.dev"
+      CONFIDENT_BASE_URL: "https://api.confident-ai.com"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
