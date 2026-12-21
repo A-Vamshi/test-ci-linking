@@ -28,5 +28,5 @@ jobs:
       - name: Confident PR Eval Gate
         uses: confident-ai/confident-actions/actions/eval-gate@v1
         with:
-          base_url: "https://swiftly-portable-sediment.ngrok-free.dev"
+          base_url: "https://api.confident-ai.com"
           confident_api_key: ${{ secrets.CONFIDENT_API_KEY }}
